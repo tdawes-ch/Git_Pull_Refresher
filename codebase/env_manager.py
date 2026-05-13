@@ -51,6 +51,13 @@ class env_manager:
         Returns: self.git_repo(str)
         '''
         return self.git_repo
+    
+    def check_config_folder_exists(self):
+        try:
+            config_dir = self.env_file.parent  # Gets the "Config" folder
+            config_dir.mkdir(parents=True, exist_ok=True)
+        except Exception as e:
+            print(f"Error creating config folder: {e}")
 
     def check_env_exists(self):
         # 3. check env file exists
@@ -71,6 +78,8 @@ class env_manager:
         Does: Creates an env file at self.env_file
         Returns: Nothing
         '''
+        self.check_config_folder_exists()
+
         try:
             with open(self.env_file, 'w') as fp:
                 pass
